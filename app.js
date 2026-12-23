@@ -64,8 +64,14 @@ const M = [
  () => `<path d="M0-96V-60" stroke="#fff" stroke-width="3"/><rect x="-11" y="-70" width="22" height="16" rx="3" fill="#ffcb2e"/><circle r="56" fill="#fff"/><path d="M-54-14Q0 12 54-14L56 8Q0 36-56 8Z" fill="#d4202f"/><path d="M-46 32Q0 54 46 32" fill="none" stroke="#4f9a7b" stroke-width="7"/><path d="M-32-32Q-20-44-8-46" stroke="#cfe6db" stroke-width="7" stroke-linecap="round" fill="none"/>`
 ];
 const paper = $('#paper');
+// It is drawn as a square as long as the screen's longest side, so turning the iPad never leaves a bare edge.
+let side = 0;
 const wrap = () => {
-  const W = innerWidth, H = innerHeight, S = 172, order = [0, 2, 1, 4, 3, 0, 5, 1];
+  const need = Math.max(screen.width, screen.height, innerWidth, innerHeight);
+  if (need <= side) return;
+  side = need;
+  paper.style.width = paper.style.height = side + 'px';
+  const W = side, H = side, S = 172, order = [0, 2, 1, 4, 3, 0, 5, 1];
   let o = '';
   for (let r = -1; r * S * .82 < H + S; r++) for (let c = -1; c * S < W + S; c++) {
     const k = ((r * 3 + c) % 8 + 8) % 8, x = c * S + (r % 2 ? S / 2 : 0), y = r * S * .82, a = ((r * 53 + c * 97) % 70);

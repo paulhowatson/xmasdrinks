@@ -13,7 +13,7 @@ h1,h2{text-wrap:balance;font-weight:400}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 :root{--green:#0c4334;--red:#d4202f;--ink:#0b2f25;--rx:24vw;--ry:19vh;--rib:clamp(54px,7.5vmin,84px)}
 body{background:var(--green);color:var(--ink);font:500 clamp(18px,2.5vmin,24px)/1.4 Karla,sans-serif}
-#paper{position:fixed;inset:0;width:100%;height:100%}
+#paper{position:fixed;left:0;top:0;width:100%;height:100%;overflow:visible}
 .rib{position:fixed;background:linear-gradient(var(--dir),#a81322 0 5%,#e02a3a 5% 9%,#d4202f 9% 91%,#e02a3a 91% 95%,#a81322 95%);box-shadow:0 5px 16px rgba(0,25,18,.4)}
 .v{--dir:90deg;left:calc(var(--rx) - var(--rib)/2);width:var(--rib);top:0;bottom:0}
 .h{--dir:180deg;top:calc(var(--ry) - var(--rib)/2);height:var(--rib);left:0;right:0}
