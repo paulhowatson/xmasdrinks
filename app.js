@@ -92,6 +92,6 @@ bar(d => {
   drink = d; done = 0;
   if (d) $('#recipe').innerHTML = `<div class="big" style="--c:${d.pale}"><div><div class="side">${glass(d)}</div><div class="txt"><h2>${d.name}</h2><ul class="parts">${parts(d)}</ul>
   <ol class="steps">${d.steps.map((s, i) => `<li><button aria-pressed="false" onclick="tick(${i + 1})"><i><b>${i + 1}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>${s.do.replace(/\d+( ml| tbsp)?/g, '<em>$&</em>')}</span></button></li>`).join('')}</ol>
-  <div class="foot"><button class="back" onclick="location.hash=''">All drinks</button><span id="hint" aria-live="polite">Tap each step as you go.</span></div></div>
+  <div class="foot"><button class="back" onclick="location.hash=''">Return to menu</button><span id="hint" aria-live="polite">Tap each step as you go.</span></div></div>
   <button class="close" aria-label="Close" onclick="location.hash=''"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div></div>`;
 });
